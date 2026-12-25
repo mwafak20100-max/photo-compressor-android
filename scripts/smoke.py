@@ -10,7 +10,8 @@ import argparse, json, os, re, subprocess, sys, time
 PKG = "com.mwafak.compressor"
 ACT = PKG + "/.MainActivity"
 EXTRA = PKG + ".TEST_IMAGE"
-SRC_ON_DEVICE = "/sdcard/Download/smoke-source.jpg"
+SRC_DIR = "/sdcard/Android/data/%s/files" % PKG
+SRC_ON_DEVICE = SRC_DIR + "/smoke-source.jpg"
 OUT_NAME = "smoke-compressed"
 
 
@@ -94,6 +95,9 @@ def main():
 
     # 2. a photo on the device
     src = make_photo(os.path.join(a.report_dir, "source-photo.jpg"))
+    # The app reads the photo from its own folder, so the test needs no storage
+    # permission and the real flow (system picker) stays untouched.
+    adb("shell", "mkdir", "-p", SRC_DIR)
     adb("push", src, SRC_ON_DEVICE)
     src_bytes = int(adb("shell", "stat", "-c", "%s", SRC_ON_DEVICE).stdout.strip() or 0)
     report["source_bytes"] = src_bytes

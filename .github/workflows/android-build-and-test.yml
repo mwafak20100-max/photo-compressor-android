@@ -94,6 +94,13 @@ jobs:
           path: docs/test/android11/
           if-no-files-found: warn
 
+      - name: Show the result in the log
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f docs/test/android11/report.md ]; then cat docs/test/android11/report.md; fi
+
       - name: Publish the evidence into the repository
         if: always()
         shell: bash
@@ -106,5 +113,6 @@ jobs:
             echo "no change in the test evidence"
           else
             git commit -m "test: Android 11 run $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
