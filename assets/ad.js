@@ -21,6 +21,21 @@
   }
   [600, 1500, 3000, 6000].forEach(function (t) { setTimeout(clamp, t); });
 
+  /* The banner does not always fill on the first try (the network can be
+     slow or the ad server can answer with nothing), so keep looking for a
+     while before saying it did not show. */
+  var tries = 0, watch = setInterval(function () {
+    tries++;
+    var f = slot.querySelectorAll("iframe");
+    var h = 0;
+    for (var i = 0; i < f.length; i++) h = Math.max(h, f[i].offsetHeight || 0);
+    if (h > 0) {
+      clearInterval(watch);
+      console.log("COMPRESS_SMOKE_AD_APPEARED frames=" + f.length + " height=" + h + " after_s=" + tries);
+    }
+    if (tries >= 50) clearInterval(watch);
+  }, 500);
+
   setTimeout(function () {
     var frames = slot.querySelectorAll("iframe");
     var h = 0;
