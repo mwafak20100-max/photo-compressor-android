@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fa">
+<title>ضغط الصور</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="head">
+    <h1>ضغط الصور</h1>
+    <p class="sub">صغّر حجم صورك على جهازك. بدون إنترنت، وبدون علامة مائية.</p>
+  </header>
+
+  <button id="pick" class="pick" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v13A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5v-13Zm2.5-1a1 1 0 0 0-1 1v8.2l3.1-3.1a1.6 1.6 0 0 1 2.3 0l2.2 2.2 1.6-1.6a1.6 1.6 0 0 1 2.3 0l1.5 1.5V5.5a1 1 0 0 0-1-1h-11Zm11 15.5a1 1 0 0 0 1-1v-1.4l-2.6-2.6-1.6 1.6 3.2 3.2v.2Zm-4.8-3.4-2.2-2.2-4 4v.6a1 1 0 0 0 1 1h9.1l-3.9-3.4Z"/><circle cx="15.5" cy="8.5" r="1.5"/></svg>
+    <span>اختار صور من الجهاز</span>
+    <small>تقدر تختار أكتر من صورة مرة واحدة</small>
+  </button>
+  <input id="file" type="file" accept="image/*" multiple hidden>
+
+  <section class="card opts">
+    <div class="opt">
+      <span class="label">الحجم المطلوب</span>
+      <div class="chips" id="sizeChips">
+        <button type="button" data-kb="100">100 ك.ب</button>
+        <button type="button" data-kb="200" class="on">200 ك.ب</button>
+        <button type="button" data-kb="500">500 ك.ب</button>
+        <button type="button" data-kb="1024">1 م.ب</button>
+        <button type="button" data-kb="0">أفضل جودة</button>
+      </div>
+    </div>
+    <div class="opt">
+      <span class="label">أقصى عرض</span>
+      <div class="chips" id="dimChips">
+        <button type="button" data-dim="1080">1080 بكسل</button>
+        <button type="button" data-dim="1600" class="on">1600 بكسل</button>
+        <button type="button" data-dim="0">الأصلي</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="list" class="list"></section>
+
+  <div id="actions" class="actions hidden">
+    <button id="go" class="primary" type="button">اضغط الصور</button>
+    <button id="save" class="secondary hidden" type="button">حفظ الكل في التنزيلات</button>
+  </div>
+
+  <p class="note">صورك بتتعالج على جهازك ومش بتترفع لأي مكان. الشريط الصغير اللي تحت إعلان.</p>
+</main>
+
+<footer class="adbar" id="adbar">
+  <span class="adtag">إعلان</span>
+  <div class="adslot" id="adslot"></div>
+</footer>
+
+<script src="app.js"></script>
+<script src="ad.js"></script>
+</body>
+</html>

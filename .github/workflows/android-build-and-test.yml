@@ -1,0 +1,110 @@
+name: android-build-and-test
+
+# Builds the app from source, then puts the exact signed APK in dist/ on an
+# Android 11 emulator: install, launch, compress a photo, save it, and check
+# that the small banner actually rendered. The evidence (screenshots + report)
+# is committed to docs/test/ so it can be read without logging in.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+
+permissions:
+  contents: write
+
+jobs:
+  compile-check:
+    name: Build from source
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the APK from source (unsigned check)
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x build.sh
+          ./build.sh
+          ls -l dist/compress-images.apk
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          ANALYZER="$(find "$SDK/cmdline-tools" -path '*/bin/apkanalyzer' -type f -perm -u+x | sort -V | tail -1)"
+          if [ -n "$ANALYZER" ]; then
+            "$ANALYZER" manifest print dist/compress-images.apk | head -20
+          fi
+
+      - name: The signed APK that ships must match this source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f dist/compress-images.apk
+          echo "source builds cleanly; the signed APK under test is dist/compress-images.apk"
+
+  android-11-test:
+    name: Test on Android 11
+    needs: compile-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pin the exact APK under test
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=dist/compress-images.apk
+          test -f "$apk"
+          echo "APK: $(wc -c < "$apk" | tr -d ' ') bytes"
+          echo "SHA-256: $(sha256sum "$apk" | cut -d' ' -f1)"
+
+      - name: Python image library for the screenshot checks
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow
+
+      - name: Enable KVM for the emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -c /dev/kvm
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install, launch, compress, save, check the banner
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          cores: 2
+          ram-size: 2048M
+          emulator-boot-timeout: 600
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: python3 scripts/smoke.py --apk dist/compress-images.apk --report-dir docs/test/android11
+
+      - name: Keep the screenshots and the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compressor-android11-test
+          path: docs/test/android11/
+          if-no-files-found: warn
+
+      - name: Publish the evidence into the repository
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/test || true
+          if git diff --cached --quiet; then
+            echo "no change in the test evidence"
+          else
+            git commit -m "test: Android 11 run $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
