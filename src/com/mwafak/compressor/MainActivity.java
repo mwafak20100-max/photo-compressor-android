@@ -116,6 +116,9 @@ public class MainActivity extends Activity {
 
     private void loadAppPage(Intent intent) {
         testImagePath = intent == null ? null : intent.getStringExtra(TEST_IMAGE_EXTRA);
+        if (testImagePath == null && intent != null && intent.getBooleanExtra("TEST", false)) {
+            testImagePath = "auto";
+        }
         int port = server == null ? 0 : server.getPort();
         if (port > 0) {
             web.loadUrl("http://127.0.0.1:" + port + "/index.html");
@@ -192,8 +195,14 @@ public class MainActivity extends Activity {
             toast("الضغط فشل: " + message);
         }
 
-        /* Test mode only: the smoke test on the emulator passes a photo on the
-           device and the page compresses it without touching the picker. */
+        /* Test mode only: the emulator run asks the page to build a photo and
+           push it through the same path a person would. */
+        @JavascriptInterface
+        public boolean isTest() {
+            return testImagePath != null && testImagePath.length() > 0;
+        }
+
+        /* Test mode only: optional photo on the device. */
         @JavascriptInterface
         public String testImage() {
             if (testImagePath == null || testImagePath.length() == 0) return "";

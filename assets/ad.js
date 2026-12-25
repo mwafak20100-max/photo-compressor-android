@@ -15,13 +15,23 @@
   tag.type = "text/javascript";
   tag.src = "https://bauval.org/22/" + KEY;
   tag.async = true;
+  tag.onload = function () { console.log("COMPRESS_SMOKE_AD_TAG_LOADED"); };
+  tag.onerror = function () { console.log("COMPRESS_SMOKE_AD_TAG_ERROR"); };
   slot.appendChild(tag);
+
+  /* Is there a network at all where this app is running? */
+  fetch("https://example.com/favicon.ico", { mode: "no-cors" })
+    .then(function () { console.log("COMPRESS_SMOKE_NET_OK"); })
+    .catch(function (e) { console.log("COMPRESS_SMOKE_NET_FAIL " + (e && e.message ? e.message : e)); });
 
   /* بيقولنا الشريط طلع ولا لأ، عشان اختبار الجهاز يشوفه في اللوج. */
   setTimeout(function () {
     var frames = slot.querySelectorAll("iframe");
     var h = 0;
     for (var i = 0; i < frames.length; i++) h = Math.max(h, frames[i].offsetHeight || 0);
-    console.log("COMPRESS_SMOKE_AD frames=" + frames.length + " height=" + h);
+    var r = slot.getBoundingClientRect();
+    console.log("COMPRESS_SMOKE_AD frames=" + frames.length + " height=" + h +
+      " rect=" + Math.round(r.left) + "," + Math.round(r.top) + "," + Math.round(r.width) + "," + Math.round(r.height) +
+      " vw=" + window.innerWidth + " vh=" + window.innerHeight);
   }, 9000);
 })();

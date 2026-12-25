@@ -306,23 +306,54 @@
 
   /* ---------- اختبار الجهاز ---------- */
 
-  /* Test mode: the emulator hands the app a photo, and the page runs the same
-     path a person would: add it to the list, press the button, save. */
+  /* Test mode: the emulator run has no way to tap the system picker, so the
+     page draws a photo, adds it to the list and presses the same buttons a
+     person would. Everything after that is the real path. */
+  function smokePhoto() {
+    var c = document.createElement("canvas");
+    c.width = 1600;
+    c.height = 1200;
+    var x = c.getContext("2d");
+    var g = x.createLinearGradient(0, 0, 0, 1200);
+    g.addColorStop(0, "#2b6cb0");
+    g.addColorStop(1, "#f6ad55");
+    x.fillStyle = g;
+    x.fillRect(0, 0, 1600, 1200);
+    for (var i = 0; i < 900; i++) {
+      x.fillStyle = "rgba(255,255,255," + (0.05 + Math.random() * 0.5) + ")";
+      x.beginPath();
+      x.arc(Math.random() * 1600, Math.random() * 1200, 6 + Math.random() * 60, 0, Math.PI * 2);
+      x.fill();
+    }
+    x.fillStyle = "#102a43";
+    x.fillRect(180, 720, 520, 380);
+    x.fillStyle = "#f0f4f8";
+    x.font = "bold 90px sans-serif";
+    x.fillText("1600x1200", 220, 940);
+    return c;
+  }
+
   function runSmoke() {
-    if (!window.Android || !Android.testImage) { log("NO_TEST_HOOK"); return; }
-    var b64 = Android.testImage();
-    if (!b64) { log("NO_TEST_IMAGE"); return; }
-    smokeMode = true;
-    log("TEST_IMAGE_BYTES=" + Math.round(b64.length * 0.75));
-    fetch("data:image/jpeg;base64," + b64)
-      .then(function (r) { return r.blob(); })
-      .then(function (blob) {
-        var file = new File([blob], "smoke-source.jpg", { type: "image/jpeg" });
-        addFiles([file]);
-        log("PICKED bytes=" + file.size);
-        setTimeout(function () { log("SMOKE_CLICK_COMPRESS"); goBtn.click(); }, 500);
-      })
-      .catch(function (e) { log("FAIL " + (e && e.message ? e.message : e)); });
+    if (!window.Android || !Android.isTest || !Android.isTest()) { log("NOT_TEST_MODE"); return; }
+    var fromDevice = Android.testImage ? Android.testImage() : "";
+    if (fromDevice) {
+      log("TEST_IMAGE_BYTES=" + Math.round(fromDevice.length * 0.75));
+      fetch("data:image/jpeg;base64," + fromDevice)
+        .then(function (r) { return r.blob(); })
+        .then(function (blob) { startSmoke(new File([blob], "smoke-source.jpg", { type: "image/jpeg" })); })
+        .catch(function (e) { log("FAIL " + (e && e.message ? e.message : e)); });
+      return;
+    }
+    log("TEST_IMAGE_SYNTHESIZED");
+    smokePhoto().toBlob(function (blob) {
+      startSmoke(new File([blob], "smoke-source.jpg", { type: "image/jpeg" }));
+    }, "image/jpeg", 0.95);
+  }
+
+  function startSmoke(file) {
+    addFiles([file]);
+    log("PICKED bytes=" + file.size);
+    setTimeout(function () { log("SMOKE_CLICK_COMPRESS"); goBtn.click(); }, 500);
   }
 
   window.addEventListener("load", function () {
