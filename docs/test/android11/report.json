@@ -11,14 +11,14 @@
       "pass": true,
       "note": ""
     },
-    "source_on_device": {
-      "value": 0,
-      "pass": false,
+    "photo_picked": {
+      "value": "PICKED bytes=364109",
+      "pass": true,
       "note": ""
     },
     "compressed": {
-      "value": [],
-      "pass": false,
+      "value": "ITEM bytes=195358 before=364109 w=1600 h=1200",
+      "pass": true,
       "note": ""
     },
     "saved_through_bridge": {
@@ -32,7 +32,7 @@
       "note": "smoke-compressed.jpg"
     },
     "smaller_than_source": {
-      "value": "0 -> 0",
+      "value": "364109 -> 0",
       "pass": false,
       "note": ""
     },
@@ -44,37 +44,54 @@
     "ad_frame_present": {
       "value": 0,
       "pass": false,
-      "note": "Adsterra iframe inside the bottom bar"
+      "note": "AD frames=0 height=0 rect=92,600,320,50 vw=412 vh=660"
     },
     "ad_pixels_rendered": {
       "value": {
-        "distinct_colors": 91,
-        "largest_color_share": 0.85,
+        "box": [
+          838,
+          135
+        ],
+        "distinct_colors": 90,
+        "largest_color_share": 0.869,
         "looks_filled": true
       },
       "pass": true,
-      "note": "bottom bar is not a blank strip"
+      "note": ""
     },
     "still_running": {
-      "value": "3042",
+      "value": "3110",
       "pass": true,
       "note": ""
     }
   },
   "logs": [
-    "COMPRESS_SMOKE_NO_TEST_IMAGE",
-    "COMPRESS_SMOKE_AD frames=0 height=0"
+    "NET_OK",
+    "AD_TAG_ERROR",
+    "TEST_IMAGE_SYNTHESIZED",
+    "PICKED bytes=364109",
+    "SMOKE_CLICK_COMPRESS",
+    "ITEM bytes=195358 before=364109 w=1600 h=1200",
+    "ALL_DONE count=1",
+    "AD frames=0 height=0 rect=92,600,320,50 vw=412 vh=660"
   ],
   "apk_bytes": 104036,
-  "apk_sha256": "7f2371977acde4fa060a4cd9c29fcedb310195f9cd69adb19ce733a130e9f78a",
-  "installed_package": "package:com.mwafak.compressor",
-  "source_bytes": 0,
+  "apk_sha256": "0bdcd1a9a0e69b3c5d71d8bc7d7b0a2283cd2c68bdd7f6577cf52075424766a6",
   "downloads": [],
+  "source_bytes": 364109,
   "saved_bytes": 0,
-  "ad_log": [],
+  "ad_log": "AD frames=0 height=0 rect=92,600,320,50 vw=412 vh=660",
+  "net_log": [
+    "NET_OK",
+    "AD_TAG_ERROR"
+  ],
   "ad_strip": {
-    "distinct_colors": 91,
-    "largest_color_share": 0.85,
+    "box": [
+      838,
+      135
+    ],
+    "distinct_colors": 90,
+    "largest_color_share": 0.869,
     "looks_filled": true
   },
   "pass": false

@@ -1,24 +1,30 @@
-# اختبار تطبيق ضغط الصور على أندرويد 11
+# Android 11 run - Photo Compressor
 
-APK: 104036 bytes, SHA-256 7f2371977acde4fa060a4cd9c29fcedb310195f9cd69adb19ce733a130e9f78a
+APK: 104036 bytes, SHA-256 0bdcd1a9a0e69b3c5d71d8bc7d7b0a2283cd2c68bdd7f6577cf52075424766a6
 
-| الفحص | النتيجة | القيمة |
+| check | result | value |
 |---|---|---|
-| install | نجح | Performing Streamed Install
+| install | PASS | Performing Streamed Install
 Success |
-| package_present | نجح | package:com.mwafak.compressor |
-| source_on_device | فشل | 0 |
-| compressed | فشل | [] |
-| saved_through_bridge | فشل | [] |
-| file_in_downloads | فشل | 0 |
-| smaller_than_source | فشل | 0 -> 0 |
-| under_200kb | فشل | 0 |
-| ad_frame_present | فشل | 0 |
-| ad_pixels_rendered | نجح | {'distinct_colors': 91, 'largest_color_share': 0.85, 'looks_filled': True} |
-| still_running | نجح | 3042 |
+| package_present | PASS | package:com.mwafak.compressor |
+| photo_picked | PASS | PICKED bytes=364109 |
+| compressed | PASS | ITEM bytes=195358 before=364109 w=1600 h=1200 |
+| saved_through_bridge | FAIL | [] |
+| file_in_downloads | FAIL | 0 |
+| smaller_than_source | FAIL | 364109 -> 0 |
+| under_200kb | FAIL | 0 |
+| ad_frame_present | FAIL | 0 |
+| ad_pixels_rendered | PASS | {'box': [838, 135], 'distinct_colors': 90, 'largest_color_share': 0.869, 'looks_filled': True} |
+| still_running | PASS | 3110 |
 
-## اللوج
+## App log
 ```
-COMPRESS_SMOKE_NO_TEST_IMAGE
-COMPRESS_SMOKE_AD frames=0 height=0
+NET_OK
+AD_TAG_ERROR
+TEST_IMAGE_SYNTHESIZED
+PICKED bytes=364109
+SMOKE_CLICK_COMPRESS
+ITEM bytes=195358 before=364109 w=1600 h=1200
+ALL_DONE count=1
+AD frames=0 height=0 rect=92,600,320,50 vw=412 vh=660
 ```
