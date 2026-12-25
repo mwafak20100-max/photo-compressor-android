@@ -108,15 +108,17 @@ def main():
 
     time.sleep(2)
     ls = adb("shell", "ls", "-l", "/sdcard/Download/").stdout
-    report["downloads"] = [l for l in ls.splitlines() if "smoke" in l]
-    m = re.search(r"(\d+)\s+\S+\s+\S+\s+smoke-compressed", ls)
-    out_bytes = int(m.group(1)) if m else 0
-    if not out_bytes:
-        stat = adb("shell", "stat", "-c", "%s", "/sdcard/Download/" + OUT_NAME).stdout.strip()
-        out_bytes = int(stat) if stat.isdigit() else 0
+    saved = [l for l in ls.splitlines() if "smoke-source" in l]
+    report["downloads"] = saved
+    out_bytes = 0
+    for line in saved:
+        m = re.search(r"\s(\d+)\s+\d{4}-", line)
+        if m:
+            out_bytes = int(m.group(1))
+    report["saved_name"] = saved[-1].split()[-1] if saved else ""
     report["source_bytes"] = src_bytes
     report["saved_bytes"] = out_bytes
-    check("file_in_downloads", out_bytes, out_bytes > 0, OUT_NAME)
+    check("file_in_downloads", report.get("saved_name", ""), out_bytes > 0)
     check("smaller_than_source", "%d -> %d" % (src_bytes, out_bytes), 0 < out_bytes < src_bytes)
     check("under_200kb", out_bytes, 0 < out_bytes <= 200 * 1024 + 2048)
 
