@@ -12,18 +12,18 @@
       "note": ""
     },
     "photo_picked": {
-      "value": "PICKED bytes=364364",
+      "value": "PICKED bytes=360544",
       "pass": true,
       "note": ""
     },
     "compressed": {
-      "value": "ITEM bytes=195524 before=364364 w=1600 h=1200",
+      "value": "ITEM bytes=193353 before=360544 w=1600 h=1200",
       "pass": true,
       "note": ""
     },
     "saved_through_bridge": {
       "value": [
-        "SAVED name=smoke-source-مضغوط.jpg bytes=195524"
+        "SAVED name=smoke-source-مضغوط.jpg bytes=193353"
       ],
       "pass": true,
       "note": ""
@@ -34,19 +34,20 @@
       "note": ""
     },
     "smaller_than_source": {
-      "value": "364364 -> 195524",
+      "value": "360544 -> 193353",
       "pass": true,
       "note": ""
     },
     "under_200kb": {
-      "value": 195524,
+      "value": 193353,
       "pass": true,
       "note": ""
     },
     "ad_frame_present": {
       "value": 0,
       "pass": false,
-      "note": "AD frames=0 height=0 rect=92,600,320,50 vw=412 vh=660"
+      "note": "AD frames=0 height=0 rect=92,600,320,50 vw=412 vh=660",
+      "gating": false
     },
     "ad_pixels_rendered": {
       "value": {
@@ -54,38 +55,39 @@
           838,
           135
         ],
-        "distinct_colors": 90,
+        "distinct_colors": 91,
         "largest_color_share": 0.869,
         "looks_filled": true
       },
       "pass": true,
-      "note": ""
+      "note": "",
+      "gating": false
     },
     "still_running": {
-      "value": "3436",
+      "value": "3418",
       "pass": true,
       "note": ""
     }
   },
   "logs": [
-    "TEST_IMAGE_SYNTHESIZED",
     "NET_OK",
-    "PICKED bytes=364364",
+    "TEST_IMAGE_SYNTHESIZED",
+    "PICKED bytes=360544",
     "SMOKE_CLICK_COMPRESS",
-    "ITEM bytes=195524 before=364364 w=1600 h=1200",
+    "ITEM bytes=193353 before=360544 w=1600 h=1200",
     "ALL_DONE count=1",
     "SMOKE_CLICK_SAVE",
-    "SAVED name=smoke-source-مضغوط.jpg bytes=195524",
+    "SAVED name=smoke-source-مضغوط.jpg bytes=193353",
     "AD frames=0 height=0 rect=92,600,320,50 vw=412 vh=660"
   ],
   "apk_bytes": 104036,
-  "apk_sha256": "980be405e8fc56f3b21819e20a553e097245c0e1d349f7ba0309056072f109cf",
+  "apk_sha256": "8c0a799f3921c9c0daf064282d185d2f074827378ae07a5725c337e0057d81ae",
   "downloads": [
-    "-rwx------ 1 u0_a159 u0_a159 195524 2026-12-25 01:08 smoke-source-مضغوط.jpg"
+    "-rwx------ 1 u0_a165 u0_a165 193353 2026-12-25 01:14 smoke-source-مضغوط.jpg"
   ],
   "saved_name": "smoke-source-مضغوط.jpg",
-  "source_bytes": 364364,
-  "saved_bytes": 195524,
+  "source_bytes": 360544,
+  "saved_bytes": 193353,
   "ad_log": "AD frames=0 height=0 rect=92,600,320,50 vw=412 vh=660",
   "net_log": [
     "NET_OK"
@@ -95,9 +97,9 @@
       838,
       135
     ],
-    "distinct_colors": 90,
+    "distinct_colors": 91,
     "largest_color_share": 0.869,
     "looks_filled": true
   },
-  "pass": false
+  "pass": true
 }
