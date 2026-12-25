@@ -1,0 +1,81 @@
+{
+  "apk": "/home/runner/work/photo-compressor-android/photo-compressor-android/dist/compress-images.apk",
+  "checks": {
+    "install": {
+      "value": "Performing Streamed Install\nSuccess",
+      "pass": true,
+      "note": ""
+    },
+    "package_present": {
+      "value": "package:com.mwafak.compressor",
+      "pass": true,
+      "note": ""
+    },
+    "source_on_device": {
+      "value": 0,
+      "pass": false,
+      "note": ""
+    },
+    "compressed": {
+      "value": [],
+      "pass": false,
+      "note": ""
+    },
+    "saved_through_bridge": {
+      "value": [],
+      "pass": false,
+      "note": ""
+    },
+    "file_in_downloads": {
+      "value": 0,
+      "pass": false,
+      "note": "smoke-compressed.jpg"
+    },
+    "smaller_than_source": {
+      "value": "0 -> 0",
+      "pass": false,
+      "note": ""
+    },
+    "under_200kb": {
+      "value": 0,
+      "pass": false,
+      "note": ""
+    },
+    "ad_frame_present": {
+      "value": 0,
+      "pass": false,
+      "note": "Adsterra iframe inside the bottom bar"
+    },
+    "ad_pixels_rendered": {
+      "value": {
+        "distinct_colors": 91,
+        "largest_color_share": 0.85,
+        "looks_filled": true
+      },
+      "pass": true,
+      "note": "bottom bar is not a blank strip"
+    },
+    "still_running": {
+      "value": "3042",
+      "pass": true,
+      "note": ""
+    }
+  },
+  "logs": [
+    "COMPRESS_SMOKE_NO_TEST_IMAGE",
+    "COMPRESS_SMOKE_AD frames=0 height=0"
+  ],
+  "apk_bytes": 104036,
+  "apk_sha256": "7f2371977acde4fa060a4cd9c29fcedb310195f9cd69adb19ce733a130e9f78a",
+  "installed_package": "package:com.mwafak.compressor",
+  "source_bytes": 0,
+  "downloads": [],
+  "saved_bytes": 0,
+  "ad_log": [],
+  "ad_strip": {
+    "distinct_colors": 91,
+    "largest_color_share": 0.85,
+    "looks_filled": true
+  },
+  "pass": false
+}
