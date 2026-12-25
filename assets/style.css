@@ -6,29 +6,29 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif;
   font-size: 16px;
   line-height: 1.5;
-  padding-bottom: 96px;
+  padding-bottom: 230px;
 }
 .app { max-width: 560px; margin: 0 auto; padding: 20px 16px 8px; }
 .head h1 { font-size: 24px; margin: 4px 0 6px; font-weight: 700; letter-spacing: -0.2px; }
-.head .sub { margin: 0 0 18px; color: #5b667a; font-size: 14px; }
+.head .sub { margin: 0 0 14px; color: #5b667a; font-size: 13px; }
 
 .pick {
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  width: 100%; padding: 22px 16px; margin-bottom: 14px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  width: 100%; padding: 16px 14px; margin-bottom: 12px;
   background: #fff; border: 2px dashed #c8d3e6; border-radius: 16px;
   color: #1d4ed8; font-family: inherit; font-size: 16px; font-weight: 600;
   cursor: pointer;
 }
 .pick:active { background: #eef4ff; border-color: #93b4f7; }
-.pick svg { width: 34px; height: 34px; fill: #2563eb; }
+.pick svg { width: 30px; height: 30px; fill: #2563eb; }
 .pick small { color: #6b7688; font-weight: 400; font-size: 12px; }
 
-.card { background: #fff; border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(15,23,42,.06); }
-.opt + .opt { margin-top: 12px; }
+.card { background: #fff; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(15,23,42,.06); }
+.opt + .opt { margin-top: 10px; }
 .label { display: block; font-size: 13px; color: #5b667a; margin-bottom: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips button {
-  font-family: inherit; font-size: 13px; padding: 7px 12px; border-radius: 999px;
+  font-family: inherit; font-size: 12px; padding: 6px 10px; border-radius: 999px;
   border: 1px solid #dbe2ee; background: #f8fafc; color: #334155; cursor: pointer;
 }
 .chips button.on { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; }
@@ -49,7 +49,12 @@ body {
 }
 .row .mini:active { background: #eef4ff; }
 
-.actions { display: flex; flex-direction: column; gap: 10px; margin: 16px 0 8px; }
+.actions {
+  position: fixed; inset-inline: 0; bottom: 78px; z-index: 5;
+  display: flex; flex-direction: column; gap: 8px;
+  max-width: 560px; margin: 0 auto; padding: 10px 16px 12px;
+  background: linear-gradient(to top, #f4f6fa 72%, rgba(244,246,250,0));
+}
 .primary, .secondary {
   font-family: inherit; font-size: 16px; font-weight: 700; padding: 14px 16px;
   border-radius: 14px; border: 0; cursor: pointer;
@@ -62,11 +67,12 @@ body {
 .hidden { display: none !important; }
 
 .adbar {
-  position: fixed; inset-inline: 0; bottom: 0;
-  height: 72px; display: flex; align-items: center; justify-content: center;
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 6;
+  height: 76px; display: flex; flex-direction: column; align-items: center;
+  justify-content: flex-start; overflow: hidden;
   background: #fff; border-top: 1px solid #e6ecf5;
-  padding-bottom: env(safe-area-inset-bottom, 0);
+  padding: 2px 0 4px;
 }
-.adbar .adtag { position: absolute; top: 2px; inset-inline-start: 8px; font-size: 9px; color: #9aa3b2; letter-spacing: .3px; }
-.adslot { width: 320px; height: 50px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-.adslot iframe { max-width: 320px; }
+.adbar .adtag { font-size: 9px; line-height: 13px; color: #9aa3b2; letter-spacing: .3px; }
+.adslot { width: 320px; height: 50px; overflow: hidden; }
+.adslot iframe { max-width: 320px; max-height: 50px; border: 0; }

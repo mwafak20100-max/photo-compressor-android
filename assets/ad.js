@@ -10,6 +10,17 @@
     .then(function () { console.log("COMPRESS_SMOKE_NET_OK"); })
     .catch(function (e) { console.log("COMPRESS_SMOKE_NET_FAIL " + (e && e.message ? e.message : e)); });
 
+  /* Keep the creative inside the small box, whatever it tries to draw. */
+  function clamp() {
+    var f = slot.querySelectorAll("iframe");
+    for (var i = 0; i < f.length; i++) {
+      f[i].style.maxWidth = "320px";
+      f[i].style.maxHeight = "50px";
+      f[i].style.border = "0";
+    }
+  }
+  [600, 1500, 3000, 6000].forEach(function (t) { setTimeout(clamp, t); });
+
   setTimeout(function () {
     var frames = slot.querySelectorAll("iframe");
     var h = 0;
