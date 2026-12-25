@@ -351,6 +351,7 @@
   }
 
   function startSmoke(file) {
+    smokeMode = true;
     addFiles([file]);
     log("PICKED bytes=" + file.size);
     setTimeout(function () { log("SMOKE_CLICK_COMPRESS"); goBtn.click(); }, 500);
